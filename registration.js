@@ -1,7 +1,7 @@
 // 조기 마감하면 true로 바꾸고 구글폼의 응답 접수도 닫으세요.
 const closedEarly = false;
 const now = Date.now();
-const closed = closedEarly || now >= Date.parse("2026-12-01T00:00:00+09:00");
+const closed = closedEarly || now >= Date.parse("2026-12-03T00:00:00+09:00");
 if (closed) {
   const link = document.querySelector("#apply-link");
   const eventDay = now >= Date.parse("2026-12-08T00:00:00+09:00") && now < Date.parse("2026-12-09T00:00:00+09:00");
