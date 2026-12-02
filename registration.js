@@ -1,8 +1,11 @@
 // 조기 마감하면 true로 바꾸고 구글폼의 응답 접수도 닫으세요.
 const closedEarly = false;
-const now = Date.now();
-const closed = closedEarly || now >= Date.parse("2026-12-03T00:00:00+09:00");
-if (closed) {
+const deadline = Date.parse("2026-12-03T12:00:00+09:00");
+function isClosed() {
+  return closedEarly || Date.now() >= deadline;
+}
+function closeRegistration() {
+  const now = Date.now();
   const link = document.querySelector("#apply-link");
   const eventDay = now >= Date.parse("2026-12-08T00:00:00+09:00") && now < Date.parse("2026-12-09T00:00:00+09:00");
   const message = "신청이 마감되었습니다. 12월 3일(목)에 밴드·홈페이지 발표 및 개별 문자로 선정 결과를 안내합니다.";
@@ -19,6 +22,15 @@ if (closed) {
 }
 
 const form = document.querySelector("#form-area");
+if (isClosed()) closeRegistration();
+else setTimeout(closeRegistration, deadline - Date.now());
+window.addEventListener("pageshow", () => { if (isClosed()) closeRegistration(); });
+form.addEventListener("submit", event => {
+  if (isClosed()) {
+    event.preventDefault();
+    closeRegistration();
+  }
+});
 const companion = document.querySelector("#companion");
 function syncFields() {
   const people = [...companion.querySelectorAll("input[type=checkbox]")];
