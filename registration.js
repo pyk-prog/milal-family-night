@@ -1,6 +1,6 @@
 // 조기 마감하면 true로 바꾸고 구글폼의 응답 접수도 닫으세요.
 const closedEarly = false;
-const deadline = Date.parse("2026-12-03T12:00:00+09:00");
+const deadline = Date.parse("2026-12-03T00:00:00+09:00");
 function isClosed() {
   return closedEarly || Date.now() >= deadline;
 }
